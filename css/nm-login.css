@@ -101,6 +101,9 @@
 :is(.nm-auth,#nm-boost) .nm-card .rec-warn{background:var(--nm-bg) !important; color:#b4232a !important; border:0 !important; border-radius:14px !important;
   box-shadow:inset 3px 3px 7px var(--nm-lo),inset -3px -3px 7px var(--nm-hi) !important; font-size:12.5px !important; padding:10px 12px !important; margin-top:10px !important}
 
+/* ซ่อนหัวการ์ด/ปุ่มสลับเมื่อไม่ใช่หน้าล็อกอินหรือสมัคร (เช่น หน้ายังไม่มีสิทธิ์) */
+.nm-swap[hidden],.nm-head[hidden]{display:none !important}
+
 /* แถวสลับ เข้าสู่ระบบ ↔ สมัคร */
 .nm-swap{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;font-size:13px;color:var(--nm-muted)}
 .nm-round{width:44px;height:44px;border-radius:50%;border:0;background:var(--nm-bg);color:var(--nm-accent);cursor:pointer;padding:0;
