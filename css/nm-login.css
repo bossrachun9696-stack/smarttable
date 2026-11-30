@@ -1,0 +1,115 @@
+/* ===== nm-login: หน้าล็อกอินสไตล์นูนนุ่ม (neumorphism) ใช้ร่วมทุกแอป =====
+   ใส่คลาส nm-auth ที่กล่องเต็มจอของหน้าล็อกอิน และ nm-card ที่การ์ด แล้วเรียก NMLogin({...}) */
+.nm-auth{
+  --nm-bg:#e6ebf2; --nm-ink:#2b3445; --nm-muted:#7d879a;
+  --nm-hi:#ffffff; --nm-lo:#c3cad6;
+  --nm-accent:#2f7bff; --nm-accent2:#00b2ff; --nm-err:#e5484d;
+  color-scheme:light;
+  position:relative; width:100% !important; max-width:none !important; margin:0 !important; min-height:100vh; min-height:100dvh;
+  background:var(--nm-bg) !important; color:var(--nm-ink) !important;
+  flex-direction:column; align-items:center; justify-content:safe center !important;
+  padding:28px 16px calc(28px + env(safe-area-inset-bottom)) !important;
+  overflow-x:hidden; overflow-y:auto; box-sizing:border-box; perspective:1400px;
+}
+.nm-auth *{box-sizing:border-box}
+.nm-auth > :not(.nm-bubble){position:relative; z-index:1}
+
+/* วงกลมลอยพื้นหลัง */
+.nm-bubble{position:absolute; border-radius:50%; background:var(--nm-bg); z-index:0; pointer-events:none;
+  box-shadow:12px 12px 28px var(--nm-lo),-12px -12px 28px var(--nm-hi); animation:nm-float 9s ease-in-out infinite}
+.nm-b1{width:180px;height:180px;top:-50px;left:-40px}
+.nm-b2{width:110px;height:110px;bottom:8%;right:6%;animation-delay:-3s}
+.nm-b3{width:70px;height:70px;top:16%;right:14%;animation-delay:-5s}
+.nm-b4{width:140px;height:140px;bottom:-50px;left:10%;animation-delay:-1.5s}
+@keyframes nm-float{50%{transform:translateY(-22px)}}
+
+/* ซ่อนของเดิมที่ไม่ใช้แล้ว (แท็บ ปุ่มสลับเดิม วงแสงเดิม) */
+:is(.nm-auth,#nm-boost) .nm-hide, :is(.nm-auth,#nm-boost) .orb{display:none !important}
+
+/* แบรนด์แอปเหนือการ์ด */
+:is(.nm-auth,#nm-boost) .nm-brand{color:var(--nm-ink) !important; background:none !important; box-shadow:none !important; margin-bottom:22px}
+:is(.nm-auth,#nm-boost) .nm-brand h1, :is(.nm-auth,#nm-boost) .nm-brand p{color:inherit !important; -webkit-text-fill-color:currentColor !important; background:none !important}
+:is(.nm-auth,#nm-boost) .nm-brand p{color:var(--nm-muted) !important}
+
+/* การ์ด */
+:is(.nm-auth,#nm-boost) .nm-card{
+  width:min(400px,100%) !important; max-width:400px !important; margin:0 auto !important;
+  background:var(--nm-bg) !important; color:var(--nm-ink) !important;
+  border:0 !important; border-radius:28px !important; padding:34px 28px 26px !important;
+  box-shadow:18px 18px 40px var(--nm-lo),-18px -18px 40px var(--nm-hi) !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  transform-origin:50% 50%; backface-visibility:hidden;
+}
+:is(.nm-auth,#nm-boost) .nm-card.nm-flip-in{animation:nm-flip .7s cubic-bezier(.3,1.35,.5,1) both}
+:is(.nm-auth,#nm-boost) .nm-card.nm-flip-back{animation:nm-flipb .7s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes nm-flip{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
+@keyframes nm-flipb{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+
+.nm-head{text-align:center; margin-bottom:22px}
+.nm-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;color:var(--nm-accent);
+  box-shadow:6px 6px 14px var(--nm-lo),-6px -6px 14px var(--nm-hi)}
+.nm-icon svg{width:26px;height:26px}
+.nm-title{margin:0 !important;font-size:24px !important;font-weight:600 !important;line-height:1.2 !important;color:var(--nm-ink) !important;-webkit-text-fill-color:currentColor !important;background:none !important}
+.nm-sub{margin:4px 0 0 !important;color:var(--nm-muted) !important;font-size:13px !important}
+
+/* ข้อความทั่วไปในการ์ด */
+:is(.nm-auth,#nm-boost) .nm-card :is(h1,h2,h3,p,span,div,b,small){color:inherit}
+:is(.nm-auth,#nm-boost) .nm-card label, :is(.nm-auth,#nm-boost) .nm-card label > span:first-child{color:var(--nm-muted) !important; font-size:13px !important; font-weight:500 !important}
+
+/* ช่องกรอก */
+:is(.nm-auth,#nm-boost) .nm-card :is(input[type=email],input[type=password],input[type=text],input[type=tel],input:not([type])){
+  width:100% !important; height:50px !important; border:0 !important; outline:0 !important;
+  border-radius:14px !important; background:var(--nm-bg) !important; color:var(--nm-ink) !important;
+  -webkit-text-fill-color:var(--nm-ink) !important;
+  font-size:16px !important; padding:0 48px 0 18px !important; margin:6px 0 0 !important; text-align:left !important;
+  box-shadow:inset 5px 5px 10px var(--nm-lo),inset -5px -5px 10px var(--nm-hi) !important;
+  transition:box-shadow .25s !important;
+}
+:is(.nm-auth,#nm-boost) .nm-card input::placeholder{color:#a3abba !important; -webkit-text-fill-color:#a3abba !important}
+:is(.nm-auth,#nm-boost) .nm-card input:focus{box-shadow:inset 3px 3px 6px var(--nm-lo),inset -3px -3px 6px var(--nm-hi),0 0 0 2px rgba(47,123,255,.45) !important}
+:is(.nm-auth,#nm-boost) .nm-card input:-webkit-autofill{-webkit-box-shadow:inset 5px 5px 10px var(--nm-lo),inset -5px -5px 10px var(--nm-hi),0 0 0 100px var(--nm-bg) inset !important}
+
+/* ปุ่มตาดูรหัสผ่าน (ทุกแบบของแต่ละแอป) */
+:is(.nm-auth,#nm-boost) .nm-card :is(.pw-toggle,.eye-btn,[data-eye],.kg-eye,.nm-eye){
+  background:none !important; border:0 !important; box-shadow:none !important; color:var(--nm-muted) !important;
+  -webkit-text-fill-color:currentColor !important; min-width:40px; min-height:40px;
+}
+
+/* ปุ่มหลัก */
+:is(.nm-auth,#nm-boost) .nm-card button[type=submit], :is(.nm-auth,#nm-boost) .nm-card .nm-primary{
+  width:100% !important; height:52px !important; border:0 !important; border-radius:16px !important;
+  font-size:16px !important; font-weight:600 !important; cursor:pointer; margin-top:6px !important; padding:0 16px !important; line-height:52px !important;
+  background:linear-gradient(135deg,var(--nm-accent),var(--nm-accent2)) !important; color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  box-shadow:8px 8px 18px var(--nm-lo),-6px -6px 16px var(--nm-hi) !important; transition:transform .2s,box-shadow .2s !important;
+}
+:is(.nm-auth,#nm-boost) .nm-card button[type=submit]:hover{transform:translateY(-1px)}
+:is(.nm-auth,#nm-boost) .nm-card button[type=submit]:active{transform:none; box-shadow:inset 4px 4px 10px rgba(0,0,0,.18) !important}
+:is(.nm-auth,#nm-boost) .nm-card button[type=submit]:disabled{opacity:.65}
+
+/* ลิงก์ / ปุ่มข้อความ */
+:is(.nm-auth,#nm-boost) .nm-card :is(a,.link-btn,.linkbtn,.st-link){color:var(--nm-accent) !important; -webkit-text-fill-color:currentColor !important; background:none !important; text-decoration:none}
+
+/* ข้อความแจ้ง */
+:is(.nm-auth,#nm-boost) .nm-card :is(.err,.kg-err,.st-msg:not(.st-msg--ok)){color:var(--nm-err)}
+:is(.nm-auth,#nm-boost) .nm-card :is(.st-msg--ok,.banner,.signout-note,.signout-note,.nm-note){
+  background:var(--nm-bg) !important; color:var(--nm-ink) !important; border:0 !important; border-radius:14px !important;
+  box-shadow:inset 3px 3px 7px var(--nm-lo),inset -3px -3px 7px var(--nm-hi) !important; font-size:13px !important;
+}
+
+/* กล่องคำเตือนรหัสกู้คืน */
+:is(.nm-auth,#nm-boost) .nm-card .rec-warn{background:var(--nm-bg) !important; color:#b4232a !important; border:0 !important; border-radius:14px !important;
+  box-shadow:inset 3px 3px 7px var(--nm-lo),inset -3px -3px 7px var(--nm-hi) !important; font-size:12.5px !important; padding:10px 12px !important; margin-top:10px !important}
+
+/* แถวสลับ เข้าสู่ระบบ ↔ สมัคร */
+.nm-swap{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;font-size:13px;color:var(--nm-muted)}
+.nm-round{width:44px;height:44px;border-radius:50%;border:0;background:var(--nm-bg);color:var(--nm-accent);cursor:pointer;padding:0;
+  box-shadow:5px 5px 10px var(--nm-lo),-5px -5px 10px var(--nm-hi);display:grid;place-items:center;transition:box-shadow .2s}
+.nm-round:active{box-shadow:inset 3px 3px 6px var(--nm-lo),inset -3px -3px 6px var(--nm-hi)}
+.nm-round:focus-visible{outline:2px solid var(--nm-accent);outline-offset:3px}
+.nm-round svg{width:18px;height:18px}
+
+:is(.nm-auth,#nm-boost) .nm-foot{color:var(--nm-muted) !important; text-align:center; font-size:13px; margin-top:20px}
+
+@media (max-width:420px){:is(.nm-auth,#nm-boost) .nm-card{padding:28px 20px 22px !important}.nm-b1,.nm-b4{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.nm-bubble{animation:none}:is(.nm-auth,#nm-boost) .nm-card{animation:none !important}}

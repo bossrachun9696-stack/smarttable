@@ -18,10 +18,11 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/st-style.css">
+  <link rel="stylesheet" href="css/nm-login.css">
 </head>
 <body>
 <main class="st-auth">
-  <header class="st-brand">
+  <header class="st-brand nm-brand">
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <rect width="48" height="48" rx="14" fill="#E4572E"/>
       <circle cx="24" cy="25" r="11" fill="#fff"/>
@@ -36,7 +37,7 @@
   </header>
 
   <section class="st-card">
-    <div class="st-tabs" role="tablist">
+    <div class="st-tabs nm-hide" role="tablist">
       <button type="button" data-view="login" role="tab">เข้าสู่ระบบ</button>
       <button type="button" data-view="signup" role="tab">สมัครสมาชิก</button>
     </div>
@@ -104,12 +105,23 @@
     </form>
   </section>
 
-  <p class="st-foot">สำหรับเจ้าของร้านและพนักงาน<br>ลูกค้าสแกน QR ที่โต๊ะเพื่อสั่งอาหารได้เลย ไม่ต้องสมัคร</p>
+  <p class="st-foot nm-foot">สำหรับเจ้าของร้านและพนักงาน<br>ลูกค้าสแกน QR ที่โต๊ะเพื่อสั่งอาหารได้เลย ไม่ต้องสมัคร</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/st-config.js"></script>
 <script src="js/st-auth.js"></script>
 <script src="js/st-login.js"></script>
+<script src="js/nm-login.js"></script>
+<script>
+  NMLogin({
+    root: document.querySelector('.st-auth'),
+    card: document.querySelector('.st-card'),
+    mode: function () { var f = document.querySelector('form[data-view]:not([hidden])'); return f ? f.dataset.view : 'login'; },
+    toSignup: function () { location.hash = 'signup'; },
+    toLogin: function () { location.hash = 'login'; },
+    titles: { login: ['ยินดีต้อนรับ', 'เข้าสู่ระบบ SmartTable'], signup: ['สร้างบัญชี', 'บัญชีเดียวกับ DarkChat ใช้ได้ทุกแอป'] }
+  });
+</script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 // * เปิดจากไฟล์ในเครื่องก่อน แล้วอัปเดตเบื้องหลัง (ต้องเปลี่ยน VERSION ทุกครั้งที่อัปโหลด)
 // * ไม่เก็บข้อมูลจาก Supabase (ออร์เดอร์ เงิน) — เก็บแค่ไฟล์หน้าเว็บของเว็บนี้
 // * แจ้งเตือน Push (st-31): ออร์เดอร์ใหม่ / เรียกพนักงาน / เปิดโต๊ะ / คิว — ส่งจาก Edge Function st-push
-const VERSION = 'st-v17';
+const VERSION = 'st-v18';
 const META = 'stmeta-badge';   // ห้ามขึ้นต้นด้วย 'st-' (activate จะลบทิ้ง)
 const SHELL = [
   './', 'index.html', 'home.html', 'settings.html', 'offline.html', 'manifest.webmanifest',
-  'css/st-style.css', 'js/st-auth.js', 'js/st-config.js',
+  'css/st-style.css', 'css/nm-login.css', 'js/nm-login.js', 'js/st-auth.js', 'js/st-config.js',
   'icons/st-192.png', 'icons/st-512.png'
 ];
 
